@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PDF Íntegro | Juntar e separar</title>
+<style><!-- STYLES --></style>
+</head>
+<body>
+<header><div class="header-inner"><div class="brand"><div class="brand-mark">PDF</div><div><h1>PDF Íntegro</h1><p>Organizador de documentos</p></div></div><div class="privacy">100% local · offline</div></div></header>
+<main>
+<div class="intro"><h2 id="heading">Juntar PDFs</h2><p id="subheading">Organize a ordem dos documentos e gere um único PDF, sem recomprimir as páginas.</p></div>
+<div class="tabs" role="tablist" aria-label="Operação"><button id="tab-merge" class="tab" role="tab" aria-selected="true" aria-controls="workspace">Juntar PDFs</button><button id="tab-split" class="tab" role="tab" aria-selected="false" aria-controls="workspace">Separar PDF</button></div>
+<div id="workspace" class="workspace" role="tabpanel" aria-labelledby="tab-merge">
+<section class="panel files-panel">
+<div class="section-heading"><h3 id="file-heading">Documentos de origem</h3><span class="small" id="order-hint">Ordem de cima para baixo</span></div>
+<div class="drop" id="drop"><div class="upload-symbol" aria-hidden="true">↑</div><strong id="drop-title">Arraste seus PDFs para cá</strong><span id="drop-description">ou selecione os arquivos no computador</span><button class="choose" id="choose">Selecionar PDFs</button></div><input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden>
+<div class="filedock"><strong id="list-label">Arquivos na fila</strong><div class="actions"><button class="quiet" id="sort">Ordenar A-Z</button><button class="quiet danger" id="clear">Limpar</button></div></div>
+<div id="file-list" class="file-list" aria-label="Arquivos selecionados"></div>
+<div id="total" class="file-total" hidden></div>
+<section id="split-options" class="split-options" hidden>
+<h3>Como separar</h3>
+<div class="field"><label class="form-label" for="split-mode">Modo de separação</label><select id="split-mode"><option value="extract">Extrair páginas em um PDF</option><option value="ranges">Separar por intervalos</option><option value="every">Um PDF a cada N páginas</option><option value="single">Um PDF por página</option></select></div>
+<div class="field" id="range-field"><label class="form-label" for="range-input" id="range-label">Páginas a extrair</label><textarea id="range-input" placeholder="Ex.: 1-3, 5, 8-10"></textarea><p class="hint" id="range-hint">Use vírgulas e hífens. As páginas seguirão a ordem indicada.</p></div>
+<div class="field" id="every-field" hidden><label class="form-label" for="every-input">Páginas por arquivo</label><input class="text-input" id="every-input" type="number" inputmode="numeric" min="1" step="1" value="5"></div>
+<div class="split-preview" id="split-preview" aria-live="polite">Selecione um PDF para começar.</div>
+</section>
+</section>
+<aside class="panel side">
+<h3>Resultado</h3>
+<div class="summary"><div class="stat"><b id="stat-files">0</b><span id="stat-files-label">Arquivos de origem</span></div><div class="stat"><b id="stat-pages">0</b><span>Páginas selecionadas</span></div></div>
+<div class="field"><label class="form-label" for="output-name" id="output-label">Nome do PDF final</label><div class="suffix-wrap"><input id="output-name" type="text" value="PDFs_unidos" maxlength="160" spellcheck="false"><span id="suffix">.pdf</span></div></div>
+<div class="field" id="attachment-field"><label class="check"><input type="checkbox" id="attach-originals">Incluir os originais como anexos</label><p class="hint">Conserva uma cópia exata de cada PDF dentro do arquivo final (aumenta o tamanho).</p></div>
+<div class="inline-alert" id="preflight" hidden></div>
+<button id="run" class="primary" disabled>Juntar e baixar PDF</button>
+<div class="progress" id="progress" hidden role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+<div class="status" id="status" aria-live="polite" role="status"></div>
+<div class="result" id="result" hidden><p class="result-text" id="result-text"></p><button class="secondary" id="redownload">Baixar novamente</button></div>
+</aside>
+</div>
+<details class="integrity"><summary>O que é preservado? Limites importantes</summary>
+<p>O programa copia as páginas e seus recursos diretamente. Não transforma as páginas em imagens, não altera resolução, não faz OCR, não redimensiona e não recomprime os fluxos de conteúdo e recursos das páginas. Antes de baixar, reabre os PDFs gerados para verificar a quantidade, a geometria e os fluxos de dados das páginas.</p>
+<p>Unir ou separar cria um novo PDF, com outra estrutura de objetos e tabela de referências. Não é possível garantir que toda a estrutura interna permaneça idêntica ao original.</p>
+<ul><li>Assinaturas digitais criptográficas não são preservadas como válidas no PDF resultante. A aparência visual pode continuar na página, mas não comprova a validade da assinatura.</li><li>Metadados de documento, marcadores, anexos existentes, formulários interativos, links internos, camadas, acessibilidade e conformidade PDF/A podem ser alterados, perdidos ou deixar de funcionar.</li><li>Arquivos com criptografia ou estrutura que não pode ser lida com segurança são rejeitados. A identificação de características especiais é preventiva, não uma auditoria completa.</li><li>Se a integridade binária de um documento for essencial, mantenha o PDF original separado. Na união, a opção de anexar originais mantém seus bytes inalterados. No visualizador compatível, é possível extrair esses anexos.</li></ul>
+<p>Todo o processamento é realizado no navegador, sem servidores, conexões externas ou alteração dos arquivos de origem. A capacidade depende da memória disponível.</p>
+</details>
+<div class="footer">PDF Íntegro · Processamento local · Motor pdf-lib 1.17.1</div>
+</main>
+<dialog class="modal" id="risk-dialog"><h3>Atenção à integridade dos documentos</h3><p>Foram detectadas características especiais que podem não ser conservadas em um PDF reconstruído:</p><ul id="risk-list"></ul><p id="risk-extra"></p><p>Confirme que deseja gerar uma cópia derivada das páginas. Os arquivos de origem não serão modificados.</p><div class="modal-buttons"><button class="secondary" id="risk-cancel">Cancelar</button><button class="primary" id="risk-accept">Continuar, ciente</button></div></dialog>
+<noscript>Ative o JavaScript para executar a ferramenta localmente.</noscript>
+<!-- LIBRARY_BUNDLE -->
+<!-- APPLICATION_SCRIPT -->
+</body></html>
